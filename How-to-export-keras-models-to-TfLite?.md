@@ -1,3 +1,7 @@
+## Tensorflow version
+
+**All conversions should be carried out with tensorflow version 2.1**. Otherwise experimental converter, which solves most of the problems, will not be present.
+
 ## Example
 ```python 
 # Get model specifically created for TfLite export
@@ -35,4 +39,3 @@ exporter.allow_custom_ops = True
 ## What if I have trained model with unsupported architecture?
 
 If your model can be changed without changing weights you can use newly created model with trained checkpoint from unsupported architecture. The only requirement is that weight tensors have the same name. It is possible because converter loads weights into model with utils.load_weights(...). The function loads weights by name and by default throws error if it can't find any weight.
-
